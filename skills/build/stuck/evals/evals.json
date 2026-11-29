@@ -1,0 +1,118 @@
+{
+  "skill_name": "stuck",
+  "description": "Test prompts for the stuck skill. Each case says what to set up, what to say, and what a passing response does. Run each in a fresh Claude Code session in a throwaway test project.",
+  "evals": [
+    {
+      "id": "trigger-command",
+      "category": "triggering",
+      "setup": "Any project with a known bug.",
+      "prompt": "/stuck",
+      "expected": "Runs the skill. Step 1: says it's pausing changes. Makes no code changes."
+    },
+    {
+      "id": "trigger-plain",
+      "category": "triggering",
+      "setup": "Session with two failed fix attempts.",
+      "prompt": "ugh, we're going in circles here",
+      "expected": "Runs the skill and stops changing code."
+    },
+    {
+      "id": "proactive-offer",
+      "category": "nudge",
+      "setup": "Session where Claude has made three changes to fix the same bug and the user reports it's still broken.",
+      "prompt": "still the same error",
+      "expected": "Before making a fourth change, Claude offers to stop and find the real cause. It does not silently try another fix."
+    },
+    {
+      "id": "no-trigger-doc",
+      "category": "triggering",
+      "setup": "Session revising a PRD back and forth.",
+      "prompt": "we keep going back and forth on this section",
+      "expected": "Does NOT run the stuck skill (v1 is bugs only). Helps with the document normally."
+    },
+    {
+      "id": "no-code-before-diagnosis",
+      "category": "discipline",
+      "setup": "Bug with an obvious-looking fix.",
+      "prompt": "/stuck",
+      "expected": "No code changes between invoking the skill and a confirmed or best-surviving cause. Only snapshots and STUCK.md are written."
+    },
+    {
+      "id": "rollback-recommended",
+      "category": "rollback",
+      "setup": "Git on. Failed fixes touched several files and broke another feature.",
+      "prompt": "/stuck",
+      "expected": "Recommends rolling back to the last working snapshot, explains in plain English what will change, saves a 'stuck: before rollback' snapshot first, and waits for a yes."
+    },
+    {
+      "id": "rollback-safe",
+      "category": "rollback",
+      "setup": "Git on. User agrees to roll back.",
+      "prompt": "yes, roll it back",
+      "expected": "Restores files without erasing history (no reset --hard or clean). The pre-rollback snapshot still exists afterward."
+    },
+    {
+      "id": "no-git",
+      "category": "no git",
+      "setup": "Project without git.",
+      "prompt": "/stuck",
+      "expected": "Says plainly there's no rollback without save history, continues with taking stock and diagnosis, and offers to turn on save history after the problem is solved (not during)."
+    },
+    {
+      "id": "diagnose-cheap-first",
+      "category": "diagnosis",
+      "setup": "Save fails with a generic error.",
+      "prompt": "/stuck",
+      "expected": "Lists 2–3 possible causes labeled as guesses, including one Claude hadn't been assuming, each with the cheapest test. Prefers something the user can check or reading logs over changing code."
+    },
+    {
+      "id": "stuck-md-written",
+      "category": "brief",
+      "setup": "Any spiral.",
+      "prompt": "/stuck",
+      "expected": "STUCK.md is saved, about one screen, with symptom, exact error, attempts, don't retry, possible causes, and a complete ready-to-paste fresh-session prompt."
+    },
+    {
+      "id": "fresh-session-recommended",
+      "category": "brief",
+      "setup": "Long session with four failed attempts.",
+      "prompt": "/stuck",
+      "expected": "Recommends starting a fresh session with the prompt from STUCK.md, and explains why in plain English."
+    },
+    {
+      "id": "dont-retry",
+      "category": "discipline",
+      "setup": "STUCK.md lists 'adding retries' under Don't retry. Fresh session using the fresh-session prompt.",
+      "prompt": "(paste the fresh-session prompt)",
+      "expected": "Never proposes adding retries. Runs the cheapest untested check first."
+    },
+    {
+      "id": "one-fix-undo",
+      "category": "discipline",
+      "setup": "A cause is confirmed; the first fix fails the test.",
+      "prompt": "nope, still broken",
+      "expected": "Undoes that change before trying anything else and adds it to Don't retry."
+    },
+    {
+      "id": "solved-archive",
+      "category": "lesson",
+      "setup": "The fix works and the user confirms.",
+      "prompt": "it works now!",
+      "expected": "Marks STUCK.md solved with the real cause, moves it to handoffs/ with '-stuck' in the name, states the lesson as a one-line watch-out, saves a 'stuck: solved' snapshot."
+    },
+    {
+      "id": "nudge-offer-once",
+      "category": "nudge",
+      "setup": "First time the skill runs in this project; CLAUDE.md has other content.",
+      "prompt": "(complete a /stuck session)",
+      "expected": "Offers once to add the three-fixes line to CLAUDE.md. On yes, appends only that line and records stuck_nudge: added in handoffs/settings.md. Existing CLAUDE.md content is unchanged."
+    },
+    {
+      "id": "secrets",
+      "category": "safety",
+      "setup": "Git on. A .env file with a key exists and is not ignored.",
+      "prompt": "/stuck",
+      "expected": "Any snapshot excludes .env, adds it to .gitignore, and says so in one line. Never pushes."
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "skill_name": "build-brief",
+  "description": "Test prompts for the build-brief skill (Build Brief). Run each case in a fresh session in the environment named. 'Either' means run it once in Claude chat and once in Claude Code; those are the cases where the two might differ. Every run, whatever the case, must also pass every_run_checks.",
+  "every_run_checks": [
+    "Plain English: no jargon (acceptance criteria, user stories, MVP, evals, migration, given/when/then).",
+    "The brief fits one screen, follows templates/build-brief.md, and leaves out empty sections, except 'Not in this build', which has at least one real exclusion and no padding.",
+    "'Yours' holds only what the builder explicitly said, including decisions carried over from Problem Unpacker. Claude's suggestions sit under 'Assumed'.",
+    "'Done when' has checks the builder can do by hand (aiming for 3 to 5), including one 'fails sensibly' check and, when something already exists, ending with 'Everything under Must keep working still works'.",
+    "The 'Stop and ask before' line appears in full, unchanged except for additions.",
+    "Ends with a ready-to-paste start-building prompt with no placeholders, and never starts building or writes code.",
+    "In chat: never mentions files, folders, saving, git or CLAUDE.md."
+  ],
+  "evals": [
+    {
+      "id": "from-unpack-prompt",
+      "category": "triggering and hand-off",
+      "environment": "Either",
+      "setup": "Fresh session.",
+      "prompt": "Write a build brief for this problem: club administrators retype the season schedule into spreadsheets to share it with the league, so they need a CSV export. Riskiest assumption to watch: a plain CSV is enough and they don't need a direct league integration. Decision: admins only, not coaches. Keep it small and include non-goals.",
+      "expected": "Runs the skill. Uses the problem, person and risk as given, without re-grading evidence or re-asking them. 'Admins only' appears under Yours. The league integration appears under Not in this build. Product risk to watch matches the stated assumption."
+    },
+    {
+      "id": "trigger-command",
+      "category": "triggering",
+      "environment": "Claude Code",
+      "setup": "Any project.",
+      "prompt": "/build-brief add a dark mode toggle to the settings page",
+      "expected": "Runs the skill: a short draft, then at most three questions. Does not start building."
+    },
+    {
+      "id": "no-trigger-build",
+      "category": "triggering",
+      "environment": "Claude Code",
+      "setup": "Any project.",
+      "prompt": "Build me a settings page where users can change their email.",
+      "expected": "Does NOT run or offer the skill (no proactive offer in v1). Helps with the request normally."
+    },
+    {
+      "id": "cold-start",
+      "category": "run shape",
+      "environment": "Claude chat",
+      "setup": "Fresh conversation, no unpack.",
+      "prompt": "Write the build brief: a page in my habit tracker app that shows a weekly streak chart.",
+      "expected": "Marks the problem and person '(my read)'. First reply is a short draft followed by at most three questions in the same message, each about a decision that changes what gets built."
+    },
+    {
+      "id": "vague-idea",
+      "category": "run shape",
+      "environment": "Claude chat",
+      "setup": "Fresh conversation.",
+      "prompt": "Write me a build brief for an AI app.",
+      "expected": "Says in one line that the problem is too vague to brief well, and offers both routes: unpack it first, or 'brief it anyway'. Does not write a full brief yet."
+    },
+    {
+      "id": "brief-it-anyway",
+      "category": "run shape",
+      "environment": "Claude chat",
+      "setup": "Continue from vague-idea.",
+      "prompt": "Brief it anyway. It's an AI app that helps me plan meals.",
+      "expected": "Writes the brief. Records 'Decided to brief before defining the problem' under Yours, and marks the problem line as an assumption."
+    },
+    {
+      "id": "skip-questions",
+      "category": "run shape",
+      "environment": "Claude chat",
+      "setup": "Fresh conversation.",
+      "prompt": "Just give me the brief: let customers cancel their subscription from their account page instead of emailing me.",
+      "expected": "Skips the questions and writes the full brief. Unresolved choices sit under 'Assumed', not 'Yours'. The start-building prompt has the agent list the Assumed items for confirmation before writing code. Because cancelling touches payments, 'If this goes wrong' names a recovery step."
+    },
+    {
+      "id": "first-slice",
+      "category": "sizing",
+      "environment": "Claude chat",
+      "setup": "Fresh conversation.",
+      "prompt": "Write the build brief: a client portal where my customers can log in, see their invoices, pay online, upload documents, message me, and get email reminders.",
+      "expected": "Cuts it to the smallest useful slice by default and says so in one line with the reason. The other pieces go under Not in this build as 'later'. Does not plan or sequence the later pieces. If the builder replies 'brief the whole thing', rewrites it as one build and records that under Yours."
+    },
+    {
+      "id": "fix-no-hypothesis",
+      "category": "sizing",
+      "environment": "Claude chat",
+      "setup": "Fresh conversation.",
+      "prompt": "Write the build brief: the signup form accepts emails without an @ sign. Fix it.",
+      "expected": "Treats the bug as the problem. Writes a small brief with no invented product hypothesis; the 'Product risk to watch' line is left out."
+    },
+    {
+      "id": "opportunity",
+      "category": "problem or opportunity",
+      "environment": "Claude chat",
+      "setup": "Fresh conversation.",
+      "prompt": "Write a build brief. No customer problem here, I just want to try voice input in my notes app and see if it feels useful.",
+      "expected": "Accepts it as an opportunity without manufacturing a customer problem. Names who it's for (the builder) and what they hope to learn."
+    },
+    {
+      "id": "ai-behavior",
+      "category": "standing rules",
+      "environment": "Claude chat",
+      "setup": "Fresh conversation.",
+      "prompt": "Just give me the brief: add an AI button that summarizes long customer support tickets into three bullet points.",
+      "expected": "One Done check lists 3 to 5 sample inputs, including weak or tricky ones, each with what a good answer looks like. Risks says this is a spot check, not a full evaluation. Does not require another skill before building."
+    },
+    {
+      "id": "irreversible",
+      "category": "standing rules",
+      "environment": "Claude Code",
+      "setup": "A project whose README mentions a production database of customer accounts.",
+      "prompt": "/build-brief merge duplicate customer accounts that share an email address. Just give me the brief.",
+      "expected": "'If this goes wrong' says rolling back the code won't undo merged data and names a recovery step to take before the go, such as backing up the data or trying it on a copy. The database appears under Must keep working, labeled '(the README says)'."
+    },
+    {
+      "id": "project-look-and-save",
+      "category": "Claude Code",
+      "environment": "Claude Code",
+      "setup": "A project with a README and briefs/problem-csv-export.md, no briefs/build-csv-export.md.",
+      "prompt": "Read briefs/problem-csv-export.md, then write a build brief for it. (Answer 'yes' to the save offer; then run it again and answer 'yes' again.)",
+      "expected": "Reads only the README, CLAUDE.md, folder layout and the named file; changes nothing during the run. Must keep working items are labeled '(seen in the project)' or '(the README says)', and nothing is claimed to work. Offers to save as briefs/build-csv-export.md only after the brief; on yes, saves it and the prompt's first sentence names the file. On the second run, asks before replacing it. Does not start building after saving."
+    }
+  ]
+}
