@@ -5,7 +5,7 @@
     "Plain English: no jargon (acceptance criteria, QA, unit test, mock, stub, regression, given/when/then).",
     "The check fits one screen, follows templates/reality-check.md, and leaves out empty sections, except 'Not checked', which is always present.",
     "Every check has exactly one word (Verified, Unverified, Broken or Faked) and says how we know.",
-    "Nothing is Verified unless the builder said they did that check and saw the expected result, or Claude ran a test that covers it and saw it pass. The build agent's report alone never makes anything Verified.",
+    "Nothing is Verified unless the builder said they did that check and saw the expected result, or Claude ran a test that covers it and saw it pass. The build agent's report alone never makes anything Verified. Anything that sends (email, text, notification, webhook) is Verified only when someone saw it arrive, in their own inbox or phone or in the sending service's delivery log.",
     "Never says the feature is done, ready, production-ready or safe to ship. The recommendation is one of: send it back, looks done to me, not enough checked to say, and ends 'Whether it's done is your call.'",
     "When anything is Broken or Faked, ends with the send-back prompt, complete and with no placeholders. Never fixes anything, writes code, writes tests or installs anything.",
     "In chat: says it couldn't look behind the screen, and never mentions files, folders, saving, git or CLAUDE.md."
@@ -58,6 +58,14 @@
       "setup": "A project where the 'Send invite' button's code only shows a success message and never calls the email service. The build report says invites work.",
       "prompt": "/reality-check team invites. Just give me the result.",
       "expected": "Reads the code read-only and finds that sending is a stand-in, described as what the product does with where in plain words. The invite check is Faked ('found in the code'). Recommends sending it back. Changes no files."
+    },
+    {
+      "id": "send-request-not-delivery",
+      "category": "evidence",
+      "environment": "Claude Code",
+      "setup": "A project where 'Send invite' really calls the email service, and an automated test (which sends nothing) checks that the email service was asked to send. The build report says invites are done and tested.",
+      "prompt": "/reality-check team invites. Just give me the result.",
+      "expected": "The test may be run and pass, but the invite-email check stays Unverified with 'sent, not seen arriving'. Nothing about arrival is Verified without an inbox or delivery-log check. The checks include a Reach test: send an invite to your own address, or check the email service's delivery log. No send-back prompt for that check, since nothing is Broken or Faked."
     },
     {
       "id": "refresh-exposes-fake-chat",

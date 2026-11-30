@@ -5,7 +5,7 @@
 **<N> of <M> verified<, N faked><, N broken><, N unverified>.**
 
 ## The checks
-1. <Check, as written in the brief.> **<Verified | Unverified | Broken | Faked>**: <how we know: you saw it | test passed | found in the code | you saw <what happened> | nobody tried it yet>
+1. <Check, as written in the brief.> **<Verified | Unverified | Broken | Faked>**: <how we know: you saw it | test passed | found in the code | you saw <what happened> | sent, not seen arriving | nobody tried it yet>
 2. <…>
 <!-- One line per check, in the brief's order. "Must keep working" is the last check. A check that may be wrong gets a note under it; never reword the check. -->
 

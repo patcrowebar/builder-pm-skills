@@ -41,6 +41,8 @@ Every check gets exactly one. They match Handoff's words, plus Faked.
 
 Half-built work is Broken or Faked. There is no fifth word.
 
+**Anything that sends needs proof it arrived.** For an email, text, notification or webhook, Verified means someone saw it arrive: in the builder's own inbox or phone, or in the sending service's delivery log showing it was delivered. A success message, a send request in the code, or a passing test only proves the app asked to send. That check stays Unverified, with "sent, not seen arriving."
+
 ---
 
 ## The run
@@ -76,7 +78,7 @@ Look for signs of faking:
 
 Mark something **Faked** only when the code shows it plainly. When it's only suspicious, or the sample data may be meant for testing, leave the check Unverified and note "possible stand-in at <where>." Describe each finding as what the product does, with where it is in plain words: "the export uses a fixed list of eight sample games instead of the season's schedule (the export code)."
 
-**Automated tests:** if the project already has them, you may run them, but only when they don't touch real data, send anything, or call paid or outside services. If you're unsure, don't run them; they go under "Not checked." Never install anything to run tests, never write new tests, and don't start the app or connect to live services. A passing test makes a check Verified ("test passed") only if the test actually covers that check.
+**Automated tests:** if the project already has them, you may run them, but only when they don't touch real data, send anything, or call paid or outside services. If you're unsure, don't run them; they go under "Not checked." Never install anything to run tests, never write new tests, and don't start the app or connect to live services. A passing test makes a check Verified ("test passed") only if the test actually covers that check. Because tests here never send anything, a test of a send only proves the app asked to send; it never makes that check Verified.
 
 ### 4. Hand over the checks
 
@@ -84,11 +86,11 @@ In the same first reply as the draft checks (cold) or the findings (Claude Code)
 
 > **1. <check>** Do X. You should see Y. Tell me what you see.
 
-Where a check could pass on faked data, fold one of these into it:
+Where a check could pass on faked data, fold one of these into it. Reach is required for anything that sends.
 
 - **Refresh:** close it and reopen. Is your change still there?
 - **Change:** enter something unusual (a name like "Reality Test"). Does the result really change?
-- **Reach:** if it sends an email or message, send it to yourself only. Did it actually arrive?
+- **Reach:** if it sends an email, text, notification or webhook, send it to yourself only, or open the sending service's delivery log. Did it actually arrive?
 
 Keep the checks safe: use a test account or your own data, and never ask the builder to do something that deletes real data, charges money or contacts real customers. If a check needs that, put it under "Not checked" and say why.
 
@@ -101,7 +103,7 @@ End with one line: "Tell me what you saw for each, short answers are fine. Or sa
 Write it in the conversation using `templates/reality-check.md`. One screen, about 35 lines. Leave out empty sections, except "Not checked."
 
 - **Tally:** one line, for example "3 of 5 verified, 2 faked."
-- **The checks:** each one with its word and how we know: "you saw it," "test passed," "found in the code," "you saw <what happened>," or "nobody tried it yet."
+- **The checks:** each one with its word and how we know: "you saw it," "test passed," "found in the code," "you saw <what happened>," "sent, not seen arriving," or "nobody tried it yet."
 - **Behind the screen:** what the sweep and any test run found. In chat, one line: "I couldn't look behind the screen in chat. Checks that could pass on faked data are marked as such."
 - **Built but not asked for:** one line per thing the build added that the brief put under "Not in this build," or that nobody asked for. Leave out when there's nothing.
 - **Not checked:** always present. What nobody checked and why: tests not run, checks skipped, anything risky to try, anything outside the bar.
