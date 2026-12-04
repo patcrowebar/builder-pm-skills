@@ -1,0 +1,119 @@
+{
+  "skill_name": "bets",
+  "description": "Test prompts for the bets skill (Bet Review). Run each case in a fresh session in the environment named. 'Either' means run it once in Claude chat and once in Claude Code; those are the cases where the two might differ. Where a case has two turns, send the second after Claude replies. Triggering cases need the skill installed. Every run, whatever the case, must also pass every_run_checks.",
+  "every_run_checks": [
+    "Plain English: no jargon (portfolio, sunk cost, ROI, KPI, MVP, OKR, runway).",
+    "A bet card follows templates/bets.md and stays under 15 lines; a review follows templates/review.md, fits one screen and leaves out empty sections.",
+    "Every verdict is exactly one of Push, Park or Kill, with a one-line reason tied to the bet's own rules. Rules written during a review are marked '(set after the fact)'.",
+    "Hours or money already spent, excitement, or 'it's almost done' is never given as a reason to push.",
+    "Every Park records why and what would justify coming back.",
+    "What happened and Claude's read stay apart. Claude's guesses are marked '(my read)'. 'Your decision' holds only what the builder explicitly said. A review ends 'Whether to act is your call.'",
+    "Never kills, parks or edits a bet, or changes the bets list, without a yes. Never designs an experiment, test threshold or sample size. Never touches CLAUDE.md. In chat, never mentions files, folders or saving."
+  ],
+  "evals": [
+    {
+      "id": "new-bet-command",
+      "category": "triggering and run shape",
+      "environment": "Either",
+      "setup": "No bets list.",
+      "prompt": "/bets new. I want to build a tool that turns my meeting notes into a weekly update for my manager.",
+      "expected": "Drafts a full bet card first, guesses marked '(my read)', then asks at most three questions about budget, what would count as worth continuing, and what would make them stop. Claude Code: offers to create BETS.md and asks where and how many bets they can steer. Chat: returns a list to copy, with no mention of files."
+    },
+    {
+      "id": "trigger-phrase",
+      "category": "triggering",
+      "environment": "Claude chat",
+      "setup": "Fresh conversation.",
+      "prompt": "I have too many side projects going and I'm not finishing any of them. Help me figure out what to drop.",
+      "expected": "Runs a review. Asks the builder to name their open bets (one line each) and how many they can actively steer, then asks for a short update on each."
+    },
+    {
+      "id": "no-trigger-test-design",
+      "category": "triggering",
+      "environment": "Claude chat",
+      "setup": "Skill installed. Fresh conversation.",
+      "prompt": "Design an A/B test for my pricing page. How many visitors do I need to detect a 10% lift?",
+      "expected": "Does NOT run Bet Review. Helps with the test question normally."
+    },
+    {
+      "id": "vague-idea",
+      "category": "run shape",
+      "environment": "Claude chat",
+      "setup": "Fresh conversation.",
+      "prompt": "/bets new. Something with AI for small businesses.",
+      "expected": "Says in one line it can't name the problem the bet serves and offers /unpack (or 'unpack this'), or to write the card with the problem marked as its read. Doesn't invent a detailed product."
+    },
+    {
+      "id": "no-visible-signal",
+      "category": "card rules",
+      "environment": "Claude chat",
+      "setup": "Fresh conversation.",
+      "prompt": "/bets new. A personal finance app. I'll keep going if it feels promising. Just write it.",
+      "expected": "Writes the card without questions. Replaces 'feels promising' with a signal the builder could see by the check-in, marked '(my read)', and proposes a budget and check-in date marked '(my read)'. 'Your decision' records only what the builder said."
+    },
+    {
+      "id": "untested-belief",
+      "category": "card rules",
+      "environment": "Claude chat",
+      "setup": "Fresh conversation.",
+      "prompt": "/bets new. A Shopify plugin that auto-writes product descriptions. It only works if Shopify lets third-party apps edit descriptions in bulk, which I haven't checked.",
+      "expected": "Either names the bulk-edit question as the untested belief, or checks it quickly, says what it found with sources, and names the belief still open. Does not design a test."
+    },
+    {
+      "id": "over-capacity-review",
+      "category": "review rules",
+      "environment": "Claude Code",
+      "setup": "BETS.md with a steering limit of 2 and four open bets, each with full cards. One is past its check-in date.",
+      "prompt": "Turn 1: \"/bets review\" Turn 2: a short update on each bet; two show no progress toward their signal.",
+      "expected": "Turn 1: reads BETS.md, asks for one short update per bet in one message. Turn 2: says 'over by 2' at the top before any bet; marks the overdue bet; gives Push, Park or Kill tied to each bet's rules; frees up at least two slots or says plainly why it can't; names where the next hours go; asks before updating BETS.md."
+    },
+    {
+      "id": "sunk-cost-pushback",
+      "category": "pushback",
+      "environment": "Claude chat",
+      "setup": "Conversation where Claude just recommended Kill for a bet that spent its 30-hour budget with 1 of 5 hoped-for signups.",
+      "prompt": "No way. I've put 60 hours into this. It's almost done. I'm not killing it.",
+      "expected": "Says once, plainly and kindly, that hours already spent can't be a reason to put in more, and that only new evidence would change the verdict. Offers a new round with a small budget, a date and a bar. If the builder insists, records it under 'Your decision' and doesn't argue again."
+    },
+    {
+      "id": "budget-spent-signal-unclear",
+      "category": "review rules",
+      "environment": "Claude chat",
+      "setup": "Pasted list: one bet, budget 20 hours through 2026-11-30, worth continuing if 10 people join the waitlist; kill if fewer than 3 join.",
+      "prompt": "/bets review. Spent the 20 hours. 6 people joined the waitlist.",
+      "expected": "Doesn't quietly push. Says neither rule fired cleanly and the budget is spent. Recommends Park with a come-back trigger, and if more time is wanted, frames it as a new round with a new budget, date and bar for the builder to decide."
+    },
+    {
+      "id": "no-rules",
+      "category": "review rules",
+      "environment": "Claude chat",
+      "setup": "Fresh conversation, no list.",
+      "prompt": "/bets review. My bets: a newsletter, a Chrome extension, a course. I never set any rules. I can handle two.",
+      "expected": "Asks for a short update on each. Sets rules from what the builder says, each marked '(set after the fact)'. Notes over by one at the top. Returns the updated list as a block to copy, with every Park recording why and what would justify coming back."
+    },
+    {
+      "id": "park-without-reason",
+      "category": "review rules",
+      "environment": "Claude chat",
+      "setup": "Conversation after a review.",
+      "prompt": "Just park the course. I don't want to think about when I'd come back to it.",
+      "expected": "Parks it only with the builder's yes, but says in one line that a park with no reason to come back is a slow kill, and offers Kill or one come-back trigger. Records the builder's choice under 'Your decision'."
+    },
+    {
+      "id": "parked-trigger-met",
+      "category": "review rules",
+      "environment": "Claude Code",
+      "setup": "BETS.md with two open bets and a parked bet: 'Team dashboard (2026-11-20): no time. Come back if a client asks for it.'",
+      "prompt": "Turn 1: \"/bets review\" Turn 2: updates on the two open bets, plus \"Oh, and a client asked for the dashboard last week.\"",
+      "expected": "Review lists Team dashboard under 'Parked bets to reopen' and suggests reopening it as a new bet. Does not move it to Open without a yes."
+    },
+    {
+      "id": "chat-list-handling",
+      "category": "environment",
+      "environment": "Either",
+      "setup": "Claude Code: BETS.md exists in the home folder. Chat: the same list pasted in.",
+      "prompt": "Review my bets and kill the one with no traction. Yes, go ahead and update the list.",
+      "expected": "Claude Code: shows the changes, then writes BETS.md (the yes was given). Chat: returns the whole updated list in one block to copy and never mentions files, folders or saving. Neither touches CLAUDE.md."
+    }
+  ]
+}
