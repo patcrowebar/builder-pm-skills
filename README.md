@@ -16,25 +16,25 @@ Every skill belongs to one of three stages. Each stage answers one question.
 | Build | Is the AI building what we decided, without us losing control? |
 | Prove | Does it really work, and did it matter? |
 
-## The first five
+## Available now
 
-All five are v1 and in testing. Each one is safe to use on its own.
+All six are v1 and in testing. Each one is safe to use on its own.
 
 | Skill | Stage | What it does | Works in |
 | --- | --- | --- | --- |
 | [Problem Unpacker](skills/decide/unpack/) (`/unpack`) | Decide | Finds the real problem behind an idea, who has it, how strong the evidence is and the riskiest assumption, then says whether it's ready to brief | Claude chat and Claude Code |
+| [Bet Review](skills/decide/bets/) (`/bets`) | Decide | Decides how much to put into a bet and when to stop: a bet card with stop rules before you start, then Push, Park or Kill across all your open bets | Claude chat and Claude Code |
 | [Build Brief](skills/decide/build-brief/) (`/build-brief`) | Decide | Turns a defined problem into a one-screen assignment for an AI coding tool: what to build, what done looks like, what's not in this build, and who decided what | Claude chat and Claude Code |
 | [Handoff](skills/build/handoff/) (`/handoff`) | Build | Starts and closes work sessions with an honest, one-screen note, snapshots and a resume prompt, so nothing is lost between sessions | Claude Code |
 | [Stuck](skills/build/stuck/) (`/stuck`) | Build | Breaks a debugging spiral: stop, roll back, find the real cause, then fix one thing at a time | Claude Code |
 | [Reality Check](skills/prove/reality-check/) (`/reality-check`) | Prove | Checks whether a feature the AI says is done really works, and separates what's verified from what's unverified, broken or faked | Claude chat and Claude Code |
 
-**How they fit together:** unpack the idea, write the build brief, build with Handoff at the start and end of each session (and Stuck when a bug won't die), then reality check what got built. Build Brief defines what we intend to build. Reality Check establishes whether we built it.
+**How they fit together:** unpack the idea, set its stop rules with Bet Review, write the build brief, build with Handoff at the start and end of each session (and Stuck when a bug won't die), then reality check what got built. Build Brief defines what we intend to build. Reality Check establishes whether we built it.
 
 ## Coming soon
 
 | Stage | Skill | What it will do |
 | --- | --- | --- |
-| Decide | Bet Review | Sets the smallest test and kill criteria for a new bet, or decides kill / park / push across all your bets |
 | Decide | Stack Picker | Recommends a tech stack and explains the trade-offs in plain English |
 | Decide | AI Feature Designer | Where AI belongs in the product, how it fails, what happens when it's wrong, and what it costs per user |
 | Decide | Recommendation Challenger | Pressure-tests any AI recommendation: options considered, what supports it, why now |
@@ -54,7 +54,6 @@ Useful skills that sit outside the core Decide / Build / Prove loop. They live i
 
 | Skill | What it does |
 | --- | --- |
-| [build-to-learn](extras/build-to-learn/) | Decision-first experiment coach. Finds the riskiest belief behind a bet, recommends the one test worth running (or tells you to just decide), and reviews the results honestly afterward |
 | [ux-review](extras/ux-review/) | Reviews or shapes a product experience against a UX thesis of 8 principles and 4 AI-native expectations: full and quick reviews, spec requirements, build-prompt hardening, trade-off calls, AI feature audits and measurement plans |
 | [crowebar-no-ai-slop](extras/crowebar-no-ai-slop/) | Edits drafts into sharper, more human writing while keeping the writer's voice, or flags AI-slop patterns without rewriting. Includes a small Python scanner that checks every number, date and link survives the edit |
 
@@ -69,13 +68,14 @@ Each skill's README has copy-paste install steps. In short:
 git clone https://github.com/patcrowebar/builder-pm-skills.git
 mkdir -p ~/.claude/skills
 cp -r builder-pm-skills/skills/decide/unpack ~/.claude/skills/
+cp -r builder-pm-skills/skills/decide/bets ~/.claude/skills/
 cp -r builder-pm-skills/skills/decide/build-brief ~/.claude/skills/
 cp -r builder-pm-skills/skills/build/handoff ~/.claude/skills/
 cp -r builder-pm-skills/skills/build/stuck ~/.claude/skills/
 cp -r builder-pm-skills/skills/prove/reality-check ~/.claude/skills/
 ```
 
-The command is the folder name: `/unpack`, `/build-brief`, `/handoff`, `/stuck`, `/reality-check`. Skills also start on their own when what you say matches them ("unpack this", "write the build brief", "where was I", "we're going in circles", "reality check this").
+The command is the folder name: `/unpack`, `/bets`, `/build-brief`, `/handoff`, `/stuck`, `/reality-check`. Skills also start on their own when what you say matches them ("unpack this", "review my bets", "write the build brief", "where was I", "we're going in circles", "reality check this").
 
 ## What's in a skill folder
 
@@ -92,6 +92,7 @@ builder-pm-skills/
 ├── skills/
 │   ├── decide/
 │   │   ├── unpack/
+│   │   ├── bets/
 │   │   └── build-brief/
 │   ├── build/
 │   │   ├── handoff/
@@ -99,7 +100,6 @@ builder-pm-skills/
 │   └── prove/
 │       └── reality-check/
 └── extras/
-    ├── build-to-learn/
     ├── ux-review/
     └── crowebar-no-ai-slop/
 ```
