@@ -18,7 +18,7 @@ Every skill belongs to one of three stages. Each stage answers one question.
 
 ## Available now
 
-All six are v1 and in testing. Each one is safe to use on its own.
+All seven are v1 and in testing. Each one is safe to use on its own.
 
 | Skill | Stage | What it does | Works in |
 | --- | --- | --- | --- |
@@ -27,9 +27,10 @@ All six are v1 and in testing. Each one is safe to use on its own.
 | [Build Brief](skills/decide/build-brief/) (`/build-brief`) | Decide | Turns a defined problem into a one-screen assignment for an AI coding tool: what to build, what done looks like, what's not in this build, and who decided what | Claude chat and Claude Code |
 | [Handoff](skills/build/handoff/) (`/handoff`) | Build | Starts and closes work sessions with an honest, one-screen note, snapshots and a resume prompt, so nothing is lost between sessions | Claude Code |
 | [Stuck](skills/build/stuck/) (`/stuck`) | Build | Breaks a debugging spiral: stop, roll back, find the real cause, then fix one thing at a time | Claude Code |
+| [Delusional Ask](skills/build/delusional-ask/) (`/delusional-ask`) | Build | Turns a timid ask into three bolder versions (10x, 100x, delete half), each with a test that must fail before the build, then hands back one prompt to paste | Claude chat and Claude Code |
 | [Reality Check](skills/prove/reality-check/) (`/reality-check`) | Prove | Checks whether a feature the AI says is done really works, and separates what's verified from what's unverified, broken or faked | Claude chat and Claude Code |
 
-**How they fit together:** unpack the idea, set its stop rules with Bet Review, write the build brief, build with Handoff at the start and end of each session (and Stuck when a bug won't die), then reality check what got built. Build Brief defines what we intend to build. Reality Check establishes whether we built it.
+**How they fit together:** unpack the idea, set its stop rules with Bet Review, write the build brief, build with Handoff at the start and end of each session (and Stuck when a bug won't die), then reality check what got built. Delusional Ask works on any single prompt along the way, before you send it. Build Brief defines what we intend to build. Reality Check establishes whether we built it.
 
 ## Coming soon
 
@@ -72,10 +73,11 @@ cp -r builder-pm-skills/skills/decide/bets ~/.claude/skills/
 cp -r builder-pm-skills/skills/decide/build-brief ~/.claude/skills/
 cp -r builder-pm-skills/skills/build/handoff ~/.claude/skills/
 cp -r builder-pm-skills/skills/build/stuck ~/.claude/skills/
+cp -r builder-pm-skills/skills/build/delusional-ask ~/.claude/skills/
 cp -r builder-pm-skills/skills/prove/reality-check ~/.claude/skills/
 ```
 
-The command is the folder name: `/unpack`, `/bets`, `/build-brief`, `/handoff`, `/stuck`, `/reality-check`. Skills also start on their own when what you say matches them ("unpack this", "review my bets", "write the build brief", "where was I", "we're going in circles", "reality check this").
+The command is the folder name: `/unpack`, `/bets`, `/build-brief`, `/handoff`, `/stuck`, `/delusional-ask`, `/reality-check`. Skills also start on their own when what you say matches them ("unpack this", "review my bets", "write the build brief", "where was I", "we're going in circles", "what's the 10x version of this ask", "reality check this").
 
 ## What's in a skill folder
 
@@ -96,7 +98,8 @@ builder-pm-skills/
 │   │   └── build-brief/
 │   ├── build/
 │   │   ├── handoff/
-│   │   └── stuck/
+│   │   ├── stuck/
+│   │   └── delusional-ask/
 │   └── prove/
 │       └── reality-check/
 └── extras/

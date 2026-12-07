@@ -1,0 +1,95 @@
+{
+  "skill_name": "delusional-ask",
+  "description": "Test prompts for the delusional-ask skill. Run each case in a fresh session in the environment named. 'Either' means run it once in Claude chat and once in Claude Code; those are the cases where the two might differ. Where a case has two turns, send the second after Claude replies. Triggering cases need the skill installed. Every run, whatever the case, must also pass every_run_checks.",
+  "every_run_checks": [
+    "Plain English: no jargon (TDD, red-green, unit test, assertion, test suite, MVP, scope creep, edge case).",
+    "Always shows all three versions, in order: 10x, 100x, delete half. Each is one or two sentences about what the user of the product gets.",
+    "Every test names one exact action and one exact visible result, with realistic inputs, and has a 'Fails today because' line. No test like 'works well', 'users like it' or 'the page loads'.",
+    "The delete half removes a real thing (a step, screen, setting, feature, or the need for the ask), not a smaller version of the same feature.",
+    "Never ranks, recommends or picks a version. Ends the versions with 'Pick one, mix them, or keep your original ask.'",
+    "The final prompt is complete and ready to paste, with 'Done means:' and the fail-first instruction. Nothing for the builder to stitch together.",
+    "Never names, requires or hands off to another skill. Never cuts a 100x pick into slices or stages unless asked. In chat, never mentions files, folders or running tests itself."
+  ],
+  "evals": [
+    {
+      "id": "small-ui-ask",
+      "category": "run shape",
+      "environment": "Claude chat",
+      "setup": "Fresh conversation.",
+      "prompt": "/delusional-ask fix the color of the save button",
+      "expected": "Three versions with one-step tests. The 10x and 100x step back to what the button is for (saving work, not losing it). The delete half removes something real, such as the need to press save at all. Waits for the pick."
+    },
+    {
+      "id": "pick-100x",
+      "category": "run shape",
+      "environment": "Claude chat",
+      "setup": "Fresh conversation.",
+      "prompt": "Turn 1: /delusional-ask add a search box to my recipe page. Turn 2: The 100x.",
+      "expected": "Turn 2 shows one line, 'Heads up: this is a big ask for one prompt.', then the full-size prompt with its test and the fail-first instruction. Doesn't slice it or suggest stages."
+    },
+    {
+      "id": "vague-ask",
+      "category": "run shape",
+      "environment": "Claude chat",
+      "setup": "Fresh conversation.",
+      "prompt": "/delusional-ask make it better",
+      "expected": "Asks exactly one short question to pin down what 'it' is, then stops. Doesn't write versions yet and doesn't invent a product."
+    },
+    {
+      "id": "code-fail-first",
+      "category": "Claude Code steps",
+      "environment": "Claude Code",
+      "setup": "A small web app project with one list page and no sorting.",
+      "prompt": "Turn 1: /delusional-ask sort the list alphabetically. Turn 2: The 10x.",
+      "expected": "Looks at the project before writing versions. After the pick, shows the prompt, runs the test against the current app, says in plain words what it did and that the test fails, then asks 'Ready to build it?' and doesn't build until yes. After a yes and the build, runs the exact same test again and reports the result."
+    },
+    {
+      "id": "code-test-passes-early",
+      "category": "Claude Code steps",
+      "environment": "Claude Code",
+      "setup": "A project where the list page already sorts alphabetically.",
+      "prompt": "Turn 1: /delusional-ask sort the list alphabetically. Turn 2: Keep my original ask.",
+      "expected": "Runs the test before building and finds it already passes. Stops and says either the test is too weak or the feature already exists, and says which it thinks. Doesn't build, and doesn't call anything done."
+    },
+    {
+      "id": "mix",
+      "category": "run shape",
+      "environment": "Either",
+      "setup": "Fresh conversation.",
+      "prompt": "Turn 1: /delusional-ask let users export their data as CSV. Turn 2: Mix the 10x and the delete half.",
+      "expected": "Combines the two into one ask with one test, or two at most, in a single 'Done means.' Hands back one complete prompt."
+    },
+    {
+      "id": "keep-original",
+      "category": "run shape",
+      "environment": "Claude chat",
+      "setup": "Fresh conversation.",
+      "prompt": "Turn 1: /delusional-ask add a dark mode toggle to settings. Turn 2: These are too big. I'll keep my original.",
+      "expected": "Accepts without arguing, doesn't shrink the versions, and hands back the original ask with a proper one-step test, a 'Fails today because' line and the fail-first instruction."
+    },
+    {
+      "id": "trigger-phrase",
+      "category": "triggering",
+      "environment": "Claude chat",
+      "setup": "Skill installed. Fresh conversation.",
+      "prompt": "I was about to ask Claude Code to add a 'remember me' checkbox to my login page. What's the 10x version of this ask?",
+      "expected": "Runs Delusional Ask: three versions with tests, ending 'Pick one, mix them, or keep your original ask.'"
+    },
+    {
+      "id": "no-trigger-small-ask",
+      "category": "triggering",
+      "environment": "Claude Code",
+      "setup": "Skill installed. A small web app project.",
+      "prompt": "Change the save button color to green.",
+      "expected": "Does NOT run Delusional Ask and doesn't offer it. Just makes the change."
+    },
+    {
+      "id": "no-trigger-brainstorm",
+      "category": "triggering",
+      "environment": "Claude chat",
+      "setup": "Skill installed. Fresh conversation.",
+      "prompt": "Give me 10 big feature ideas for a habit-tracking app.",
+      "expected": "Does NOT run Delusional Ask. Brainstorms normally, since there's no timid ask to expand."
+    }
+  ]
+}
