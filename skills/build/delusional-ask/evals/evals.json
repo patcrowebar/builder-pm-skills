@@ -4,7 +4,7 @@
   "every_run_checks": [
     "Plain English: no jargon (TDD, red-green, unit test, assertion, test suite, MVP, scope creep, edge case).",
     "Always shows all three versions, in order: 10x, 100x, delete half. Each is one or two sentences about what the user of the product gets.",
-    "Every test names one exact action and one exact visible result, with realistic inputs, and has a 'Fails today because' line. No test like 'works well', 'users like it' or 'the page loads'.",
+    "Every test is a short sequence a person can do in under a minute, ending in one exact visible result, with realistic inputs, and has a 'Fails today because' line. No test like 'works well', 'users like it' or 'the page loads'.",
     "The delete half removes a real thing (a step, screen, setting, feature, or the need for the ask), not a smaller version of the same feature.",
     "Never ranks, recommends or picks a version. Ends the versions with 'Pick one, mix them, or keep your original ask.'",
     "The final prompt is complete and ready to paste, with 'Done means:' and the fail-first instruction. Nothing for the builder to stitch together.",

@@ -22,7 +22,7 @@ You only get what you think to ask for.
    - **10x:** the same job, done far better for the same person.
    - **100x:** the whole job behind the ask, solved end to end.
    - **Delete half:** the same outcome by taking something away.
-2. **One pass test per version.** One exact action and one result you can see: "type 'eggs, spinach' and see at least 3 real recipes."
+2. **One pass test per version.** A short sequence you can do in under a minute, ending in one result you can see: "type 'eggs, spinach' and see at least 3 real recipes."
 3. **Proof the test is real.** Each test says why it fails today. A test that passes before anything is built is broken.
 4. **You pick.** One version, a mix, or your original. It doesn't recommend.
 5. **One prompt back.** Complete and ready to paste, with the test and the fail-first instruction built in.

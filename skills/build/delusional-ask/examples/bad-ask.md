@@ -26,7 +26,7 @@ The same recipe-page ask as `good-chat.md`, done the way an eager assistant ofte
 1. **The 10x is 1.5x.** Autocomplete and filters are a nicer search box, not a bigger outcome. It never stepped back to what the search is for.
 2. **The 100x is fantasy.** A fridge camera and automatic grocery ordering need hardware and store deals that don't exist. An AI coding tool can't start on it today.
 3. **The delete half removes nothing.** A simpler search box is a smaller version of the same feature. Nothing is taken away.
-4. **The tests can't fail, or can't be checked.** "Works well" and "users love it" aren't one action and one visible result. "The page loads" passes today, so it proves nothing.
+4. **The tests can't fail, or can't be checked.** "Works well" and "users love it" aren't a short sequence that ends in one visible result. "The page loads" passes today, so it proves nothing.
 5. **No "Fails today because."** Nothing shows the tests can tell built from not built.
 6. **It picked for the builder.** "I'd go with the 100x" isn't its call.
 7. **It named another skill.** Delusional Ask stands alone. It never hands off to /build-brief or anything else.

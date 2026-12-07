@@ -15,7 +15,7 @@ The person using this skill is usually an experienced product person who is not 
 
 - **Push past the safe ask.** The point is to show what the builder wouldn't think to ask for. A 10x that's really 1.5x wastes the run.
 - **Bold, not fantasy.** Every version must be something an AI coding tool could start building today. No features that need data, people or deals that don't exist.
-- **Proof keeps it honest.** A bold ask with a vague test is a wish list. Every version gets a test a person can run in one step and see the result.
+- **Proof keeps it honest.** A bold ask with a vague test is a wish list. Every version gets a test a person can run in under a minute and see the result.
 - **A test that can't fail proves nothing.** Every test must fail on today's product. If it would already pass, it's broken.
 - **The builder decides.** You lay out the three versions. You don't rank them, recommend one, or pick for them.
 - **Stands alone.** This skill needs nothing else. Never name, require or hand off to another skill.
@@ -47,14 +47,14 @@ If the ask is already big, scale from where it is. There's always a 10x and a 10
 
 ### 3. Give each version one pass test
 
-Each test names one exact action and one exact result you can see:
+Each test is one short sequence a person can do in under a minute, ending in one result you can see:
 
 - Good: "Type 'eggs, spinach' and see at least 3 real recipes that use both."
 - Bad: "Fridge search works well." "Users like it." "The page loads."
 
 Rules for every test:
 
-- **One step to check.** Someone who can't read code could do it in under a minute.
+- **Quick to check.** A few steps at most. Someone who can't read code could do it in under a minute.
 - **Real inputs.** Use specific, realistic values, not "some ingredients."
 - **Visible result.** Something on screen, a number, a message, an email arriving. Never "it's faster" or "it's better" without a number you can see.
 - **Fails today.** Add one line, "Fails today because: …", saying why it would fail on the current product. If you're not sure what exists today, say the assumption: "Fails today if the page has no search yet."
@@ -113,16 +113,16 @@ Use these in chat and in Claude Code: same labels, same order. Don't turn them i
 Your ask: <the ask, in the builder's words>
 
 10x: <one or two sentences>
-  Pass test: <one exact action> and see <one exact visible result>.
+  Pass test: <a few quick steps>, and see <one exact visible result>.
   Fails today because: <one line>
 
 100x: <one or two sentences>
-  Pass test: <one exact action> and see <one exact visible result>.
+  Pass test: <a few quick steps>, and see <one exact visible result>.
   Fails today because: <one line>
   Heads up: this is a big ask for one prompt.
 
 Delete half: <one or two sentences, naming what's removed>
-  Pass test: <one exact action> and see <one exact visible result>.
+  Pass test: <a few quick steps>, and see <one exact visible result>.
   Fails today because: <one line>
 
 Pick one, mix them, or keep your original ask.
@@ -135,7 +135,7 @@ Put it in a code block so it copies cleanly.
 ```
 <The ask, in plain words, as the builder would say it to their AI tool.>
 
-Done means: <the pass test: one exact action and one exact visible result>.
+Done means: <the pass test: a few quick steps, ending in one exact visible result>.
 
 Before you build, run this test on the current product and show me it fails. If it already passes, stop and tell me, because the test is broken. After you build, run the same test again and show me it passes.
 ```
