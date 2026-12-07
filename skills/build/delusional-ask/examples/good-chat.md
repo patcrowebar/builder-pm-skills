@@ -49,7 +49,7 @@ You went with the mix. Paste the prompt into your AI tool. It'll check the test 
 
 - All three versions, each one or two sentences about what the person gets, not how it's built.
 - The delete half removes something real (the long list as the starting point), not a smaller search box.
-- Every test is one action and one visible result, with real inputs.
+- Every test is a short sequence ending in one visible result, with real inputs.
 - The mix gets two tests, the most allowed, joined into one "Done means."
 - The assumption about today's page is said once, not buried.
 - It never recommended a version, never named another skill, and never mentioned files.

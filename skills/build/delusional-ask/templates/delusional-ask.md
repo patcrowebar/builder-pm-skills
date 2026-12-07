@@ -8,16 +8,16 @@ The two formats Delusional Ask produces. Also built into SKILL.md.
 Your ask: <the ask, in the builder's words>
 
 10x: <one or two sentences>
-  Pass test: <one exact action> and see <one exact visible result>.
+  Pass test: <a few quick steps>, and see <one exact visible result>.
   Fails today because: <one line>
 
 100x: <one or two sentences>
-  Pass test: <one exact action> and see <one exact visible result>.
+  Pass test: <a few quick steps>, and see <one exact visible result>.
   Fails today because: <one line>
   Heads up: this is a big ask for one prompt.
 
 Delete half: <one or two sentences, naming what's removed>
-  Pass test: <one exact action> and see <one exact visible result>.
+  Pass test: <a few quick steps>, and see <one exact visible result>.
   Fails today because: <one line>
 
 Pick one, mix them, or keep your original ask.
@@ -30,7 +30,7 @@ Pick one, mix them, or keep your original ask.
 ```
 <The ask, in plain words, as the builder would say it to their AI tool.>
 
-Done means: <the pass test: one exact action and one exact visible result>.
+Done means: <the pass test: a few quick steps, ending in one exact visible result>.
 
 Before you build, run this test on the current product and show me it fails. If it already passes, stop and tell me, because the test is broken. After you build, run the same test again and show me it passes.
 ```
