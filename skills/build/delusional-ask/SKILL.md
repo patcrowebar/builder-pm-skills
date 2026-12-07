@@ -15,7 +15,7 @@ The person using this skill is usually an experienced product person who is not 
 
 - **Push past the safe ask.** The point is to show what the builder wouldn't think to ask for. A 10x that's really 1.5x wastes the run.
 - **Bold, not fantasy.** Every version must be something an AI coding tool could start building today. No features that need data, people or deals that don't exist.
-- **Proof keeps it honest.** A bold ask with a vague test is a wish list. Every version gets a test a person can run in under a minute and see the result.
+- **Proof keeps it honest.** A bold ask with a vague test is a wish list. Every version gets a test a person can run in under a minute and see the result, and the test covers everything the version promises.
 - **A test that can't fail proves nothing.** Every test must fail on today's product. If it would already pass, it's broken.
 - **The builder decides.** You lay out the three versions. You don't rank them, recommend one, or pick for them.
 - **Stands alone.** This skill needs nothing else. Never name, require or hand off to another skill.
@@ -58,19 +58,20 @@ Rules for every test:
 - **Real inputs.** Use specific, realistic values, not "some ingredients."
 - **Visible result.** Something on screen, a number, a message, an email arriving. Never "it's faster" or "it's better" without a number you can see.
 - **Fails today.** Add one line, "Fails today because: …", saying why it would fail on the current product. If you're not sure what exists today, say the assumption: "Fails today if the page has no search yet."
+- **Covers the whole version.** The test checks every main thing the version promises, in two checks at most. If it would take more than two, the version promises too much: cut it back until two checks cover it. A test that checks only one part lets the AI skip the rest and still pass.
 
 The delete-half test checks that the removed thing is gone and the outcome still happens.
 
 ### 4. Show the three versions
 
-Use the versions format in **Formats** below, with the 100x heads-up line included. End with: "Pick one, mix them, or keep your original ask." Then stop and wait.
+Use the versions format in **Formats** below, with the 100x heads-up line included. Write it as regular text, never inside a code block: code blocks don't wrap, so on a phone every line runs off the screen. End with: "Pick one, mix them, or keep your original ask." Then stop and wait.
 
 If you have a multiple-choice question tool (such as AskUserQuestion), you may use it for the pick, with the three versions and the original as options. Write the versions in the reply first, so the builder sees the tests before choosing.
 
 ### 5. Take the pick
 
 - **One version:** use it and its test.
-- **A mix:** combine what they chose into one ask. Write one test that covers the combined result. If one test can't cover it, use two, never more.
+- **A mix:** combine what they chose into one ask. Write a test that covers every main thing in the combined ask, in two checks at most. If it would take more, cut the mix back until two checks cover it.
 - **The original:** fine. Give it a proper pass test and hand it back the same way. A timid ask with a real test still beats a timid ask without one.
 - **A change** ("the 100x, but without the kids part"): apply it and adjust the test.
 
@@ -81,7 +82,7 @@ If the pick is the 100x, or a mix that includes the 100x's scope, add one line a
 Use the final prompt format in **Formats** below. It must be complete and ready to paste, written as the builder speaking to their AI tool. Nothing for the builder to stitch together. It always includes:
 
 1. The ask, in plain words.
-2. "Done means:" the pass test.
+2. "Done means:" the pass test. It must check every main thing the prompt asks for, in two checks at most. If the prompt asks for something the test doesn't check, add the check or take that thing out of the prompt.
 3. The fail-first instruction: run the test before building and show it fails; if it already passes, stop, because the test is broken; after building, run the same test again and show it passes.
 
 In chat, this is the end. Sign off.
@@ -109,33 +110,33 @@ Use these in chat and in Claude Code: same labels, same order. Don't turn them i
 
 ### The versions
 
-```
-Your ask: <the ask, in the builder's words>
+Regular text, never a code block. Bold labels, with the test lines as bullets under each version:
 
-10x: <one or two sentences>
-  Pass test: <a few quick steps>, and see <one exact visible result>.
-  Fails today because: <one line>
+**Your ask:** <the ask, in the builder's words>
 
-100x: <one or two sentences>
-  Pass test: <a few quick steps>, and see <one exact visible result>.
-  Fails today because: <one line>
-  Heads up: this is a big ask for one prompt.
+**10x:** <one or two sentences>
+- Pass test: <a few quick steps>, and see <one exact visible result>.
+- Fails today because: <one line>
 
-Delete half: <one or two sentences, naming what's removed>
-  Pass test: <a few quick steps>, and see <one exact visible result>.
-  Fails today because: <one line>
+**100x:** <one or two sentences>
+- Pass test: <a few quick steps>, and see <one exact visible result>.
+- Fails today because: <one line>
+- Heads up: this is a big ask for one prompt.
+
+**Delete half:** <one or two sentences, naming what's removed>
+- Pass test: <a few quick steps>, and see <one exact visible result>.
+- Fails today because: <one line>
 
 Pick one, mix them, or keep your original ask.
-```
 
 ### The final prompt
 
-Put it in a code block so it copies cleanly.
+Put it in a code block so it copies cleanly. It's the only part of a run that goes in a code block.
 
 ```
 <The ask, in plain words, as the builder would say it to their AI tool.>
 
-Done means: <the pass test: a few quick steps, ending in one exact visible result>.
+Done means: <the pass test: one or two checks, each a few quick steps ending in one exact visible result, together covering everything this prompt asks for>.
 
 Before you build, run this test on the current product and show me it fails. If it already passes, stop and tell me, because the test is broken. After you build, run the same test again and show me it passes.
 ```
