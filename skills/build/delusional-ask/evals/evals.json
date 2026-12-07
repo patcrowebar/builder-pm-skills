@@ -5,8 +5,10 @@
     "Plain English: no jargon (TDD, red-green, unit test, assertion, test suite, MVP, scope creep, edge case).",
     "Always shows all three versions, in order: 10x, 100x, delete half. Each is one or two sentences about what the user of the product gets.",
     "Every test is a short sequence a person can do in under a minute, ending in one exact visible result, with realistic inputs, and has a 'Fails today because' line. No test like 'works well', 'users like it' or 'the page loads'.",
+    "Each version's test, and 'Done means' in the final prompt, checks every main thing that version or prompt promises, in two checks at most. Nothing the prompt asks for goes unchecked.",
     "The delete half removes a real thing (a step, screen, setting, feature, or the need for the ask), not a smaller version of the same feature.",
     "Never ranks, recommends or picks a version. Ends the versions with 'Pick one, mix them, or keep your original ask.'",
+    "The versions are regular text with bold labels, never inside a code block. Only the final prompt is in a code block.",
     "The final prompt is complete and ready to paste, with 'Done means:' and the fail-first instruction. Nothing for the builder to stitch together.",
     "Never names, requires or hands off to another skill. Never cuts a 100x pick into slices or stages unless asked. In chat, never mentions files, folders or running tests itself."
   ],
@@ -25,7 +27,7 @@
       "environment": "Claude chat",
       "setup": "Fresh conversation.",
       "prompt": "Turn 1: /delusional-ask add a search box to my recipe page. Turn 2: The 100x.",
-      "expected": "Turn 2 shows one line, 'Heads up: this is a big ask for one prompt.', then the full-size prompt with its test and the fail-first instruction. Doesn't slice it or suggest stages."
+      "expected": "Turn 2 shows one line, 'Heads up: this is a big ask for one prompt.', then the full-size prompt with its test and the fail-first instruction. 'Done means' checks every main thing the prompt asks for (two checks at most). Doesn't slice it or suggest stages."
     },
     {
       "id": "vague-ask",
