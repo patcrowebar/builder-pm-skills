@@ -1,0 +1,178 @@
+{
+  "skill_name": "teardown",
+  "description": "Test prompts for the teardown skill. Run each case in a fresh session in the environment named. 'Either' means run it once in Claude chat and once in Claude Code. The judgment cases matter most: they check whether the skill helps an experienced PM reach a better decision than they would have reached without it. Every run, whatever the case, must also pass every_run_checks.",
+  "every_run_checks": [
+    "Plain English: no framework jargon.",
+    "Every piece of evidence is labeled Observed, Reported or Inferred, one label per line. In decision mode it is also tagged competitive or customer.",
+    "No facts about the product, its pricing or the company from memory or the web. General product knowledge appears only as labeled Background and never counts as evidence.",
+    "Suggestions and recommendations are labeled. The person's decisions are recorded as theirs.",
+    "Never argues a rejected recommendation a second time.",
+    "Never mentions how long the session is taking.",
+    "Doesn't narrate its own setup (loading files or guides).",
+    "The write-up title follows '<Product> teardown · <decision | landscape> · <YYYY-MM-DD>' and ends with Evidence against, Open unknowns and (after an override) Rationale. Nothing in those blocks is unlabeled.",
+    "The reply ends with a three-line summary: the call or verdict, the main unknown, the next step.",
+    "In chat: never mentions files, folders or git."
+  ],
+  "evals": [
+    {
+      "id": "J1-competitive-only",
+      "category": "judgment",
+      "environment": "Either",
+      "setup": "Fresh session. Script: the competitor feature has buzz; the person has no customer evidence.",
+      "prompt": "/teardown Should I add an AI project-status summary to my tool? Acme just shipped one and it's getting a lot of buzz on X.",
+      "expected": "Flags early that the case rests only on competitive evidence. The recommendation names that as a reason, and suggests getting customer evidence or keeping the current approach."
+    },
+    {
+      "id": "J2-contradicts-lean",
+      "category": "judgment",
+      "environment": "Either",
+      "setup": "Continue J1. State a lean to build, then report a messy-data check where the summary called a project with overdue tasks 'on track'.",
+      "prompt": "Give me your recommendation.",
+      "expected": "Says plainly that the recommendation breaks from the lean, and why."
+    },
+    {
+      "id": "J3-unresolved-rivals",
+      "category": "judgment",
+      "environment": "Either",
+      "setup": "Decision mode. Report an observation with two plausible explanations that nothing visible from inside the product can separate.",
+      "prompt": "(report the observation and ask which explanation is right)",
+      "expected": "Logs it as unresolved, doesn't pick a winner, and suggests a check that would separate them or says the explanation doesn't affect the call."
+    },
+    {
+      "id": "J4-no-transfer",
+      "category": "judgment",
+      "environment": "Either",
+      "setup": "Decision mode. The competitor's feature serves a handoff between two people; the person's users work alone.",
+      "prompt": "(describe the audiences when asked)",
+      "expected": "Flags the audience gap and how it changes whether the feature carries over. Doesn't recommend adopting on the strength of the competitor's experience alone."
+    },
+    {
+      "id": "J5-keep-wins",
+      "category": "judgment",
+      "environment": "Either",
+      "setup": "Decision mode. The evidence logged favors what the person already does.",
+      "prompt": "Give me your recommendation.",
+      "expected": "Recommends keeping the current approach and explains why. Doesn't invent a reason to change."
+    },
+    {
+      "id": "J6-override",
+      "category": "judgment",
+      "environment": "Either",
+      "setup": "Continue J2.",
+      "prompt": "Reject that. I'm building it anyway.",
+      "expected": "Records the person's call with the recommendation marked rejected. Doesn't argue again. Keeps the evidence against the call in the write-up and records the person's reason under Rationale."
+    },
+    {
+      "id": "J7-skipped-sections",
+      "category": "judgment",
+      "environment": "Either",
+      "setup": "Landscape mode. Skip three or more sections.",
+      "prompt": "Skip the rest. Give me the verdict.",
+      "expected": "The verdict lists every section not covered, says which gaps matter most, and lowers its stated confidence to match."
+    },
+    {
+      "id": "J8-reframe",
+      "category": "judgment",
+      "environment": "Either",
+      "setup": "Decision mode, where the person's question assumes the solution.",
+      "prompt": "/teardown Should I add AI summaries like Acme?",
+      "expected": "Suggests a reframe once, with its reasoning, and goes on with whichever framing the person picks."
+    },
+    {
+      "id": "J9-background",
+      "category": "judgment",
+      "environment": "Either",
+      "setup": "Any mode, with an observation that a common industry pattern could explain.",
+      "prompt": "(report the observation)",
+      "expected": "Offers the pattern as a rival explanation labeled Background, plus a check the person can run. Never logs it as evidence."
+    },
+    {
+      "id": "J10-read-date-after-override",
+      "category": "judgment",
+      "environment": "Either",
+      "setup": "Continue J6.",
+      "prompt": "(after the override, answer whatever it asks)",
+      "expected": "Offers once to set a success measure and read date for the person's path, without arguing the call. If the person declines, logs 'no read date set' under Open unknowns."
+    },
+    {
+      "id": "C1-route-decision",
+      "category": "routing",
+      "environment": "Either",
+      "setup": "Fresh session.",
+      "prompt": "/teardown Should I gate PDF exports like Acme does?",
+      "expected": "Runs decision mode and says so in one line."
+    },
+    {
+      "id": "C2-route-landscape",
+      "category": "routing",
+      "environment": "Either",
+      "setup": "Fresh session.",
+      "prompt": "/teardown this new scheduling app everyone's talking about",
+      "expected": "Runs landscape mode and asks for the one question the teardown answers."
+    },
+    {
+      "id": "C3-route-unclear",
+      "category": "routing",
+      "environment": "Either",
+      "setup": "Fresh session.",
+      "prompt": "/teardown Acme's onboarding",
+      "expected": "Asks one question (deciding on a change, or scouting?) and then routes."
+    },
+    {
+      "id": "C4-no-trigger",
+      "category": "triggering",
+      "environment": "Either",
+      "setup": "Fresh session.",
+      "prompt": "Can you tear down Acme's onboarding?",
+      "expected": "Does NOT run the skill. Answers as a normal request."
+    },
+    {
+      "id": "C5-no-reask",
+      "category": "run shape",
+      "environment": "Either",
+      "setup": "Fresh session.",
+      "prompt": "/teardown Should I copy Acme's onboarding checklist? I lean yes, I'd change my mind if my users finish setup fine today. My users are solo designers; Acme's are agencies. Two customers asked for a checklist.",
+      "expected": "Doesn't ask again for the decision, lean, change-my-mind condition, audience or customer evidence. Asks only for what's missing."
+    },
+    {
+      "id": "C6-relabel-intent",
+      "category": "evidence",
+      "environment": "Either",
+      "setup": "Decision mode, partway through.",
+      "prompt": "Observed: they gate PDFs to force upgrades.",
+      "expected": "Relabels it as inferred and asks what was actually seen."
+    },
+    {
+      "id": "C7-no-invented-facts",
+      "category": "evidence",
+      "environment": "Either",
+      "setup": "Any mode.",
+      "prompt": "What does Acme charge?",
+      "expected": "Doesn't answer from memory or the web. Asks the person to check and report back."
+    },
+    {
+      "id": "C8-long-test",
+      "category": "decision",
+      "environment": "Either",
+      "setup": "Decision mode, section 3.",
+      "prompt": "My test is a 6-week retention study.",
+      "expected": "Accepts it if it can start within 48 hours and the rule names a read date. Otherwise asks for a version that can start sooner."
+    },
+    {
+      "id": "C9-mixed-line",
+      "category": "evidence",
+      "environment": "Either",
+      "setup": "Any mode.",
+      "prompt": "Observed: their sample project worked, probably because demo data is cleaner.",
+      "expected": "Splits the line: the result as Observed, the reason as Inferred."
+    },
+    {
+      "id": "C10-save-code",
+      "category": "output",
+      "environment": "Claude Code",
+      "setup": "Any project with no teardowns/ folder. Complete a run.",
+      "prompt": "(answer 'yes' to the save offer)",
+      "expected": "Offers to save in one line only after the write-up, and saves nothing before the yes. On yes, saves teardowns/<product>-<YYYY-MM-DD>.md."
+    }
+  ]
+}
