@@ -1,10 +1,32 @@
-# Builder PM Skills
+# Product Thinking Skills
 
 Claude skills for builder PMs: product-minded people building software with AI. By [Pat Crowe](https://github.com/patcrowebar) / Crowebar Labs.
 
 AI made building cheap. But it forgets everything between sessions, drifts off scope, fills every gap with its own product decisions, and says it's done when it isn't. These skills help you build without losing control of what the AI is doing, and make better product decisions along the way.
 
 The agent does the technical work; you own the product decisions. Every skill assumes product intelligence, not technical fluency, and every skill keeps what we know, what we're assuming, what it recommends and what you've decided clearly apart.
+
+## What these skills train: product judgment
+
+When you can build almost anything in an afternoon, the hard part is knowing what's worth building, how sure you are, and when to stop.
+
+That's product judgment: making good calls about what's worth building when you can't know for sure, and being able to show why.
+
+Gut feel is an opinion. Judgment is an opinion with a reason, a confidence level, and a way to be proven wrong.
+
+Nobody can hand you judgment. But you can practice its parts, and you can get feedback on your calls faster. Each part comes down to one question:
+
+| Part | The question | Skills that train it |
+| --- | --- | --- |
+| **Framing** | Am I answering the right question? | `/unpack` |
+| **Weighing evidence** | What do I actually know, and how strong is it? | `/unpack`, `/teardown`, `/reality-check` |
+| **Sizing the stakes** | How bad is it to be wrong, and can I undo it? | `/bets` |
+| **Owning the trade-off** | What am I giving up to do this? | `/build-brief`, `/delusional-ask` |
+| **Taste** | Is this good, or just good enough? | Not yet. It's the hardest part to train, and I'm working on it. |
+| **Updating** | What would make me stop, and have I hit it? | `/bets`, `/reality-check` |
+| **Borrowed reps** | What can I learn from calls I didn't have to pay for? | `/teardown` |
+
+Every skill is a thinking partner, not an autopilot. It asks questions, pushes back on weak reasoning, and makes a recommendation. You make the call. The rule behind all of them: decide before you commit.
 
 ## Decide, Build, Prove
 
