@@ -71,4 +71,4 @@ If you downloaded the files instead of cloning the repo, tell Claude where the d
 | `examples/` | A full run ending in "Check first," a saved brief ending in "Ready, with a named risk," and a bad unpack with notes on why |
 | `evals/evals.json` | 13 test cases plus a short checklist every run must pass |
 
-Part of [Builder PM Skills](../../../README.md). MIT license.
+Part of [Product Thinking Skills](../../../README.md). MIT license.

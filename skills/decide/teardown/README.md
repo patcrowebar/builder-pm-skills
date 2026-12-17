@@ -87,4 +87,4 @@ When a teardown ends in "test first," [Bet Review](../bets/) can set the stop ru
 | `examples/` | A decision run with an override, a landscape write-up with skipped sections, and a bad teardown with notes on why |
 | `evals/evals.json` | 20 test cases (10 judgment, 10 compliance) plus a checklist every run must pass |
 
-Part of [Builder PM Skills](../../../README.md). MIT license.
+Part of [Product Thinking Skills](../../../README.md). MIT license.

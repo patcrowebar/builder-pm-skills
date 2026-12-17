@@ -74,4 +74,4 @@ If you downloaded the files instead of cloning the repo, tell Claude where the d
 | `examples/` | A brief picked up from Problem Unpacker and saved in Claude Code, a cold start cut to a first slice, and two bad briefs (too thin, too heavy) with notes on why |
 | `evals/evals.json` | 13 test cases plus a short checklist every run must pass |
 
-Part of [Builder PM Skills](../../../README.md). MIT license.
+Part of [Product Thinking Skills](../../../README.md). MIT license.

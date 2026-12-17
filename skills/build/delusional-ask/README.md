@@ -76,4 +76,4 @@ If you downloaded the files instead of cloning the repo, tell Claude where the d
 | `examples/` | A mix of two versions in chat, a Claude Code run that shows the test failing before the build and passing after, and a bad run with fantasy versions and tests that can't fail, with notes on why |
 | `evals/evals.json` | 10 test cases plus a short checklist every run must pass |
 
-Part of [Builder PM Skills](../../../README.md). MIT license.
+Part of [Product Thinking Skills](../../../README.md). MIT license.

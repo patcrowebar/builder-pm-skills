@@ -53,4 +53,4 @@ If you downloaded the files instead of cloning the repo, tell Claude where the d
 | `examples/` | An open brief, the same brief solved, and a spiral showing where the skill steps in |
 | `evals/evals.json` | Test cases for checking the skill behaves |
 
-Part of [Builder PM Skills](../../../README.md). MIT license.
+Part of [Product Thinking Skills](../../../README.md). MIT license.

@@ -62,4 +62,4 @@ If you downloaded the files instead of cloning the repo, tell Claude where the d
 - `handoffs/`: older notes, dated, plus `settings.md` with your one-time choices
 - One line in `CLAUDE.md` (only if you say yes) so Claude offers to pick up where you left off
 
-Part of [Builder PM Skills](../../../README.md). MIT license.
+Part of [Product Thinking Skills](../../../README.md). MIT license.

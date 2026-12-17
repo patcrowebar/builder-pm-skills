@@ -88,4 +88,4 @@ If you downloaded the files instead of cloning the repo, tell Claude where the d
 | `examples/` | A new bet from idea to card in chat, a review in Claude Code that runs over the limit and handles "but I've put 60 hours in," and a bad review that pushes everything, with notes on why |
 | `evals/evals.json` | 13 test cases plus a short checklist every run must pass |
 
-Part of [Builder PM Skills](../../../README.md). MIT license.
+Part of [Product Thinking Skills](../../../README.md). MIT license.

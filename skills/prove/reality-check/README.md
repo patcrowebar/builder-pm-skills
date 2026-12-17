@@ -73,4 +73,4 @@ If you downloaded the files instead of cloning the repo, tell Claude where the d
 | `examples/` | A check from a saved build brief in Claude Code that catches faked data, a cold check in chat from a pasted build report, and a bad "all checks passed" rubber stamp with notes on why |
 | `evals/evals.json` | 12 test cases plus a short checklist every run must pass |
 
-Part of [Builder PM Skills](../../../README.md). MIT license.
+Part of [Product Thinking Skills](../../../README.md). MIT license.

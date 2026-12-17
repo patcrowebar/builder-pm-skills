@@ -89,16 +89,16 @@ Each skill's README has copy-paste install steps. In short:
 - **Claude Code:** paste the install prompt from the skill's README. Or copy the folder yourself:
 
 ```bash
-git clone https://github.com/patcrowebar/builder-pm-skills.git
+git clone https://github.com/patcrowebar/product-thinking-skills.git
 mkdir -p ~/.claude/skills
-cp -r builder-pm-skills/skills/decide/unpack ~/.claude/skills/
-cp -r builder-pm-skills/skills/decide/teardown ~/.claude/skills/
-cp -r builder-pm-skills/skills/decide/bets ~/.claude/skills/
-cp -r builder-pm-skills/skills/decide/build-brief ~/.claude/skills/
-cp -r builder-pm-skills/skills/build/handoff ~/.claude/skills/
-cp -r builder-pm-skills/skills/build/stuck ~/.claude/skills/
-cp -r builder-pm-skills/skills/build/delusional-ask ~/.claude/skills/
-cp -r builder-pm-skills/skills/prove/reality-check ~/.claude/skills/
+cp -r product-thinking-skills/skills/decide/unpack ~/.claude/skills/
+cp -r product-thinking-skills/skills/decide/teardown ~/.claude/skills/
+cp -r product-thinking-skills/skills/decide/bets ~/.claude/skills/
+cp -r product-thinking-skills/skills/decide/build-brief ~/.claude/skills/
+cp -r product-thinking-skills/skills/build/handoff ~/.claude/skills/
+cp -r product-thinking-skills/skills/build/stuck ~/.claude/skills/
+cp -r product-thinking-skills/skills/build/delusional-ask ~/.claude/skills/
+cp -r product-thinking-skills/skills/prove/reality-check ~/.claude/skills/
 ```
 
 The command is the folder name: `/unpack`, `/teardown`, `/bets`, `/build-brief`, `/handoff`, `/stuck`, `/delusional-ask`, `/reality-check`. Skills also start on their own when what you say matches them ("unpack this", "review my bets", "write the build brief", "where was I", "we're going in circles", "what's the 10x version of this ask", "reality check this"). Teardown is the exception: it starts only on `/teardown`.
@@ -114,7 +114,7 @@ The command is the folder name: `/unpack`, `/teardown`, `/bets`, `/build-brief`,
 ## Repo structure
 
 ```
-builder-pm-skills/
+product-thinking-skills/
 ├── skills/
 │   ├── decide/
 │   │   ├── unpack/
