@@ -1,4 +1,4 @@
-# Handoff: Builder PM Skills
+# Handoff: Product Thinking Skills
 
 2026-11-22 09:05 · Thinking session
 
@@ -23,7 +23,7 @@ Design the Session Handoff skill before building it. Done: all five design decis
 - Publish under a personal GitHub account or a Crowebar Labs organization?
 
 ## Worth remembering long-term
-- Builder PM Skills is open source under the MIT license, with no plan to monetize.
+- Product Thinking Skills is open source under the MIT license, with no plan to monetize.
 - Every skill must work for non-technical builders with no extra setup.
 
 ## Next step
@@ -31,5 +31,5 @@ Build the v1 skill files (SKILL.md, template, examples, evals, README) and test 
 
 ## Resume prompt
 ```
-We're continuing Builder PM Skills. Read HANDOFF.md first. Then build the v1 files for the Session Handoff skill from the spec: SKILL.md, templates/handoff.md, examples, evals, and README. Walk me through how to test it in the Claude Code desktop app when you're done.
+We're continuing Product Thinking Skills. Read HANDOFF.md first. Then build the v1 files for the Session Handoff skill from the spec: SKILL.md, templates/handoff.md, examples, evals, and README. Walk me through how to test it in the Claude Code desktop app when you're done.
 ```
